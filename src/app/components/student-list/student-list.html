@@ -1,0 +1,54 @@
+<div class="mb-3 d-flex gap-2">
+  <input 
+    type="text" 
+    class="form-control" 
+    placeholder="Search by student name..." 
+    [(ngModel)]="searchTerm" 
+  />
+  <button class="btn btn-secondary text-nowrap" (click)="sortStudents()">
+    Sort by Grade ({{ sortByGradeAsc ? 'Ascending' : 'Descending' }})
+  </button>
+</div>
+
+<div class="row">
+  @for (student of filteredStudents; track student.id) {
+    <div class="col-md-6 mb-3">
+      <div 
+        class="card h-100" 
+        [class.border-success]="student.grade >= 50" 
+        [class.border-danger]="student.grade < 50"
+      >
+        <div class="card-body">
+          <h5 class="card-title">{{ student.name }}</h5>
+          
+          <p class="card-text mb-1">
+            <strong>Status: </strong>
+            <span [class.text-success]="student.grade >= 50" [class.text-danger]="student.grade < 50">
+              {{ student.grade >= 50 ? 'Passed' : 'Failed' }} ({{ getGradeStatus(student.grade) }})
+            </span>
+          </p>
+
+          <p class="card-text mb-1"><strong>Grade: </strong>{{ student.grade }} / 100</p>
+
+          @if (student.showDetails) {
+            <div class="mt-2 p-2 bg-light rounded">
+              <p class="mb-0"><strong>Age:</strong> {{ student.age }} years old</p>
+              <p class="mb-0"><strong>Student ID:</strong> {{ student.id }}</p>
+            </div>
+          }
+
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-outline-primary btn-sm" (click)="toggleDetails(student)">
+              {{ student.showDetails ? 'Hide Details' : 'Toggle Details' }}
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="deleteStudent(student.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <div class="col-12">
+      <div class="alert alert-warning text-center">No Students Found</div>
+    </div>
+  }
+</div>
